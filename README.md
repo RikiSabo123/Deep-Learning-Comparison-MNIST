@@ -8,7 +8,7 @@ All the work is in [`mnist_model_comparison.ipynb`](mnist_model_comparison.ipynb
 
 1. **Data exploration**: loading MNIST (`fetch_openml`), class distribution, and visualizing sample digits.
 2. **Baseline**: Logistic Regression (scikit-learn), plus visualization of misclassified digits.
-3. **Neural network from scratch**: a fully connected network written only with NumPy (forward pass, backpropagation, SGD, one-hot labels, and saving/loading weights).
+3. **Neural network from scratch**: a fully connected network written only with NumPy (ReLU layers, softmax with cross-entropy, backpropagation, SGD, and saving/loading weights). A numerical check compares the calculated gradients with measured ones.
 4. **Keras models**:
    - Single-layer softmax network
    - FNN with 3 hidden layers (256 → 128 → 64, ReLU, SGD)
@@ -22,10 +22,12 @@ Trained on a 4,500-image subset; evaluated on the remaining images.
 | Model | Test / validation accuracy |
 | --- | --- |
 | Logistic Regression (scikit-learn) | 88.8% |
-| NumPy network from scratch (6 epochs) | 71.3% |
+| NumPy network from scratch (6 epochs) | 91.8% |
 | Keras softmax, 1 layer (20 epochs, Adam) | 90.3% |
 | Keras FNN, 3 hidden layers (20 epochs, SGD) | 91.0% |
 | Improved FNN, Adam (40 epochs) | **95.2%** |
+
+The same images are used to follow the training and to report the result, so these are validation numbers, not a result on a separate, untouched test set.
 
 **Takeaway:** The improved FNN gets the best validation accuracy, but its training accuracy reaches 100% while validation loss stops improving. That is a clear sign of **overfitting**. Natural next steps are dropout, early stopping, training on the full dataset, or a CNN.
 
@@ -42,4 +44,4 @@ pip install numpy pandas scikit-learn tensorflow matplotlib seaborn jupyter
 jupyter notebook mnist_model_comparison.ipynb
 ```
 
-> The notebook was originally run on Google Colab. Cells that save models or history to Google Drive can be skipped or pointed to a local path.
+> The Keras cells were run on Google Colab. Models and training history are saved to the current folder.
